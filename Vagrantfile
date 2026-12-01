@@ -59,7 +59,7 @@ Vagrant.configure("2") do |config|
     # Instalar servidor web
     
     mercurio.vm.provision "shell", name: "apache2",
-                          inline: "apt-get install -y apache2"
+                          inline: "getent hosts deb.debian.org >/dev/null || printf 'nameserver 1.1.1.1\nsearch olimpo.test\n' > /etc/resolv.conf; apt-get update -y && apt-get install -y apache2"
 
     # Ficheros del servidor apolo
     
